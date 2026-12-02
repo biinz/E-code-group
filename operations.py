@@ -159,6 +159,130 @@ MORNING_TEMPLATES=[
 ]
 CAMPAIGNS=[('Mời khách quen tại địa phương',20),('Hợp tác tiểu thương tự nguyện',20),('Chia sẻ bài hữu ích trên trang cá nhân / Threads',20),('Thành viên tự giới thiệu bạn bè',20),('Chia sẻ ở cộng đồng cho phép',20)]
 STATUSES=('Nháp','Đã duyệt','Đã đăng')
+PARTNER_SEED=[
+  [
+    "Phở Gà 190 Định Công",
+    "Quán ăn",
+    "190 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20G%C3%A0%20190%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20190%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJg_YxcLqtNTER7m5YNj42_S4"
+  ],
+  [
+    "HANIA Coffee & Tea",
+    "Cafe",
+    "A16 lô 8, KĐT Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=HANIA%20Coffee%20%26%20Tea%20A16%20l%C3%B4%208%2C%20K%C4%90T%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJeYwh2k2tNTERXj91ElAvEyY"
+  ],
+  [
+    "ToCoToCo 210A Định Công Hạ",
+    "Trà sữa",
+    "210 Định Công Hạ, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=ToCoToCo%20210A%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%E1%BA%A1%20210%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%E1%BA%A1%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJqR8AK-KtNTERAVcpmEIVWKU"
+  ],
+  [
+    "Siêu thị Đức Thành",
+    "Thực phẩm",
+    "Trần Nguyên Đán, KĐT Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Si%C3%AAu%20th%E1%BB%8B%20%C4%90%E1%BB%A9c%20Th%C3%A0nh%20Tr%E1%BA%A7n%20Nguy%C3%AAn%20%C4%90%C3%A1n%2C%20K%C4%90T%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJt0ronmCsNTERLOOvd8WzkYE"
+  ],
+  [
+    "Hair Salon Thảo Trang",
+    "Salon",
+    "83 Trần Nguyên Đán, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Hair%20Salon%20Th%E1%BA%A3o%20Trang%2083%20Tr%E1%BA%A7n%20Nguy%C3%AAn%20%C4%90%C3%A1n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJPXwX_mCsNTERPg-UqS_ArkY"
+  ],
+  [
+    "Trang Anh Quán",
+    "Quán ăn",
+    "Ngõ 138 ngõ 245 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Trang%20Anh%20Qu%C3%A1n%20Ng%C3%B5%20138%20ng%C3%B5%20245%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJB_qRb3etNTERgv8TEOQtkWk"
+  ],
+  [
+    "Doha Coffee",
+    "Cafe",
+    "Lô 20 phố Định Công, KĐT Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Doha%20Coffee%20L%C3%B4%2020%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%2C%20K%C4%90T%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJcUdPo8StNTER3H2xpOCztx8"
+  ],
+  [
+    "ToCoToCo 81 Định Công",
+    "Trà sữa",
+    "81 Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=ToCoToCo%2081%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%2081%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJU4kv8gStNTER266NVUgpa6A"
+  ],
+  [
+    "Biggreen Trần Nguyên Đán",
+    "Thực phẩm",
+    "79 Trần Nguyên Đán, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Biggreen%20Tr%E1%BA%A7n%20Nguy%C3%AAn%20%C4%90%C3%A1n%2079%20Tr%E1%BA%A7n%20Nguy%C3%AAn%20%C4%90%C3%A1n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJ50raYnytNTERwmh6R_QZDJM"
+  ],
+  [
+    "Hair Salon Bảo Anh",
+    "Salon",
+    "234 ngõ 192 Lê Trọng Tấn, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Hair%20Salon%20B%E1%BA%A3o%20Anh%20234%20ng%C3%B5%20192%20L%C3%AA%20Tr%E1%BB%8Dng%20T%E1%BA%A5n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJFfsCMIusNTER6tr9kXi7-Aw"
+  ],
+  [
+    "Cháo Lòng Bún Đậu Tuyết Mai",
+    "Quán ăn",
+    "25A ngõ 193 Định Công Hạ, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Ch%C3%A1o%20L%C3%B2ng%20B%C3%BAn%20%C4%90%E1%BA%ADu%20Tuy%E1%BA%BFt%20Mai%2025A%20ng%C3%B5%20193%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%E1%BA%A1%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJscI4cACtNTERZ27nB_Om1uA"
+  ],
+  [
+    "Tut Lang Thang Tea & Coffee",
+    "Cafe",
+    "132 ngõ 245 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Tut%20Lang%20Thang%20Tea%20%26%20Coffee%20132%20ng%C3%B5%20245%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJdxdBCp-tNTERU9zu3Co_G-w"
+  ],
+  [
+    "ToCoToCo 32 Trần Điền",
+    "Trà sữa",
+    "32 Trần Điền, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=ToCoToCo%2032%20Tr%E1%BA%A7n%20%C4%90i%E1%BB%81n%2032%20Tr%E1%BA%A7n%20%C4%90i%E1%BB%81n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJT3RTAFetNTERRvwq0TuTQtQ"
+  ],
+  [
+    "Homefarm Định Công 1",
+    "Thực phẩm",
+    "85 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Homefarm%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%201%2085%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJPY9zN4WtNTER-CZJkUercjg"
+  ],
+  [
+    "Cát Tường Hair Salon",
+    "Salon",
+    "56 Athena Fulland, Kim Văn, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=C%C3%A1t%20T%C6%B0%E1%BB%9Dng%20Hair%20Salon%2056%20Athena%20Fulland%2C%20Kim%20V%C4%83n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJc94UCQCtNTERzU6MJDVNTMU"
+  ],
+  [
+    "Quán Bốt Điện",
+    "Quán ăn",
+    "77 ngõ 16 Định Công Hạ, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n%20B%E1%BB%91t%20%C4%90i%E1%BB%87n%2077%20ng%C3%B5%2016%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%E1%BA%A1%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJMyrbwiGtNTERrZWr1PvDHME"
+  ],
+  [
+    "Đảo Matcha Định Công",
+    "Cafe",
+    "99 Trần Nguyên Đán, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=%C4%90%E1%BA%A3o%20Matcha%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%2099%20Tr%E1%BA%A7n%20Nguy%C3%AAn%20%C4%90%C3%A1n%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJv1bbBACtNTERM4bK-3YvRbE"
+  ],
+  [
+    "Zoa Trà Sữa - Cafe",
+    "Trà sữa",
+    "148 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Zoa%20Tr%C3%A0%20S%E1%BB%AFa%20-%20Cafe%20148%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJmV1x8QKtNTERTqDu98sdv9M"
+  ],
+  [
+    "Siêu thị Thanh Nga",
+    "Thực phẩm",
+    "230 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Si%C3%AAu%20th%E1%BB%8B%20Thanh%20Nga%20230%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJZyYuhl6sNTERKR2Re1DAxWA"
+  ],
+  [
+    "Phong BvB Định Công",
+    "Salon",
+    "265 phố Định Công, Hà Nội",
+    "https://www.google.com/maps/search/?api=1&query=Phong%20BvB%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20265%20ph%E1%BB%91%20%C4%90%E1%BB%8Bnh%20C%C3%B4ng%20H%C3%A0%20N%E1%BB%99i&query_place_id=ChIJdfvJ2uitNTERZpY09U84mV0"
+  ]
+]
+PARTNER_STATES=('Chưa xác minh','Đã xác minh','Đã liên hệ','Đồng ý hợp tác','Từ chối / không liên hệ')
+
 def init_ops(c):
     c.executescript('''CREATE TABLE IF NOT EXISTS own_groups(id INTEGER PRIMARY KEY,name TEXT NOT NULL,url TEXT UNIQUE NOT NULL);
     CREATE TABLE IF NOT EXISTS content(id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL, day TEXT NOT NULL, hour TEXT NOT NULL, topic TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Nháp',source TEXT NOT NULL DEFAULT 'Mẫu');
@@ -166,6 +290,14 @@ def init_ops(c):
     CREATE TABLE IF NOT EXISTS campaigns(id INTEGER PRIMARY KEY,group_id INTEGER NOT NULL,name TEXT NOT NULL,target INTEGER NOT NULL,actual INTEGER NOT NULL DEFAULT 0,notes TEXT,UNIQUE(group_id,name));''')
     c.execute('INSERT OR IGNORE INTO own_groups(name,url) VALUES(?,?)',('Chợ Định Công – Mua Bán, Thanh Lý & Săn Deal',GROUP_URL))
     gid=c.execute('SELECT id FROM own_groups WHERE url=?',(GROUP_URL,)).fetchone()[0]
+    c.execute("""CREATE TABLE IF NOT EXISTS partners(
+        id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL, name TEXT NOT NULL,
+        category TEXT NOT NULL, address TEXT NOT NULL, source_url TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'Chưa xác minh', members INTEGER NOT NULL DEFAULT 0,
+        notes TEXT NOT NULL DEFAULT '', source_date TEXT NOT NULL,
+        UNIQUE(group_id,name,address))""")
+    c.executemany('INSERT OR IGNORE INTO partners(group_id,name,category,address,source_url,source_date) VALUES(?,?,?,?,?,?)',
+                  [(gid,n,k,a,u,'2026-12-02') for n,k,a,u in PARTNER_SEED])
     c.executemany('INSERT OR IGNORE INTO campaigns(group_id,name,target) VALUES(?,?,?)',[(gid,n,t) for n,t in CAMPAIGNS])
 
 def day(v):return date.fromisoformat(str(v)).isoformat()
@@ -179,7 +311,7 @@ def groupid(c,d):
     if not c.execute('SELECT 1 FROM own_groups WHERE id=?',(gid,)).fetchone():raise ValueError('Không tìm thấy nhóm')
     return gid
 
-def get_ops(c):return {t:[dict(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY '+('day,hour,id' if t=='content' else 'day,id' if t=='growth' else 'id'))] for t in ('own_groups','content','growth','campaigns')}
+def get_ops(c):return {t:[dict(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY '+('day,hour,id' if t=='content' else 'day,id' if t=='growth' else 'id'))] for t in ('own_groups','content','growth','campaigns','partners')}
 
 def body_key(body):
     return re.sub(r'[^\w]+','',str(body).casefold())
@@ -212,6 +344,25 @@ def post_ops(c,path,d,ollama):
         if not name or u.scheme!='https' or u.hostname not in ('facebook.com','www.facebook.com','m.facebook.com') or not re.fullmatch(r'/groups/[A-Za-z0-9._-]+/?',u.path):raise ValueError('Cần tên và link group cụ thể')
         c.execute('INSERT INTO own_groups(name,url) VALUES(?,?)',(name,'https://www.facebook.com'+u.path.rstrip('/')+'/'));return {'ok':True}
     gid=groupid(c,d)
+    if path=='/api/ops/partner':
+        if d.get('id'):
+            state=str(d.get('status',''))
+            if state not in PARTNER_STATES:raise ValueError('Trạng thái không hợp lệ')
+            members=integer(d.get('members',0))
+            changed=c.execute('UPDATE partners SET status=?,members=?,notes=? WHERE id=? AND group_id=?',
+                (state,members,str(d.get('notes',''))[:2000],integer(d['id']),gid)).rowcount
+            if not changed:raise ValueError('Không tìm thấy đối tác')
+        else:
+            name=str(d.get('name','')).strip()[:200]
+            category=str(d.get('category','')).strip()[:100]
+            address=str(d.get('address','')).strip()[:300]
+            source=str(d.get('source_url','')).strip()[:2000]
+            u=urlparse(source)
+            if not all((name,category,address)) or u.scheme!='https' or not u.hostname or u.username or u.password:
+                raise ValueError('Cần tên, ngành, địa chỉ và link nguồn HTTPS')
+            c.execute('INSERT OR IGNORE INTO partners(group_id,name,category,address,source_url,source_date) VALUES(?,?,?,?,?,?)',
+                      (gid,name,category,address,source,date.today().isoformat()))
+        return {'ok':True}
     if path=='/api/ops/plan':
         daily=integer(d.get('daily',2),2)
         if daily not in (1,2):raise ValueError('Chọn 1 hoặc 2 bài mỗi ngày')
