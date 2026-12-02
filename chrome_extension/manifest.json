@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Local Group AI – Gửi văn bản","version":"1.1.0","description":"Gửi văn bản do bạn chủ động bôi đen đến Local Group AI trên máy.","permissions":["contextMenus"],"background":{"service_worker":"background.js"}}

@@ -1,0 +1,7 @@
+*.db
+*.db-*
+*.sqlite*
+*.zip
+.env*
+__pycache__/
+backups/
