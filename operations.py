@@ -34,6 +34,129 @@ TEMPLATES=[
 ('Tìm mua','Có món nào bạn muốn mua trong tuần tới? Đăng nhu cầu để cửa hàng hoặc hàng xóm có hàng phù hợp liên hệ.'),
 ('Săn deal','Chia sẻ deal đáng tiền nhất bạn thấy trong tuần. Nếu ưu đãi đã kết thúc, nhớ ghi rõ để mọi người khỏi mất công.'),
 ('Góp ý','Một tháng tới bạn muốn Chợ Định Công thay đổi điều gì? Admin mong nhận góp ý về nội dung, nội quy và trải nghiệm mua bán.')]
+# Additional original prompts for the morning slot; no invented offers.
+MORNING_TEMPLATES=[
+  [
+    "Tìm mua",
+    "Ai đang cần mua đồ dùng trong nhà nhưng muốn tìm hàng gần khu mình trước khi đặt online? Ghi món cần mua và ngân sách dự kiến, hàng xóm có đồ phù hợp có thể trả lời."
+  ],
+  [
+    "Ăn sáng",
+    "Bữa sáng ngày đi làm của mọi người thường là món gì? Nếu có quán phục vụ sớm quanh Định Công mà bạn đã thử, chia sẻ địa chỉ và khoảng giá nhé."
+  ],
+  [
+    "Thanh lý",
+    "Dọn tủ cuối tuần: có món quần áo nào còn đẹp nhưng không vừa size? Đăng ảnh, số đo hoặc size thực tế, tình trạng và giá mong muốn."
+  ],
+  [
+    "Cộng đồng",
+    "Nếu cần mua gấp một món đồ trong ngày, bạn muốn người bán ghi thông tin gì để dễ quyết định? Admin đang hoàn thiện mẫu đăng bài cho chợ."
+  ],
+  [
+    "Săn deal",
+    "Bạn thích ưu đãi freeship gần nhà hay giảm trực tiếp vào giá sản phẩm? Mời người mua chia sẻ lựa chọn để các cửa hàng tham khảo."
+  ],
+  [
+    "Dịch vụ",
+    "Nhà ai đang cần thợ sửa điện nước, lắp đồ gia dụng hoặc sửa khóa? Ghi loại việc và khu vực, không cần để địa chỉ nhà cụ thể công khai."
+  ],
+  [
+    "Giày dép",
+    "Khảo sát size giày thể thao: bạn thường đi size EU nào, thích giày đi bộ hay đi làm? Nếu khó chọn size, có thể ghi chiều dài bàn chân để shop tư vấn riêng."
+  ],
+  [
+    "An toàn",
+    "Khi mua đồ điện tử đã qua sử dụng, mọi người thường kiểm tra những gì trước khi nhận hàng? Chia sẻ kinh nghiệm để người mua mới tránh mất tiền oan."
+  ],
+  [
+    "Ăn uống",
+    "Bữa cơm gia đình hôm nay thiếu món gì? Ai có món nấu sẵn hoặc đồ ăn mang về có thể giới thiệu thực đơn thật và giờ nhận hàng."
+  ],
+  [
+    "Cộng đồng",
+    "Hãy góp một ý tưởng giúp chợ online dễ tìm đồ hơn: phân chuyên mục, công khai giá hay gom bài cùng ngành hàng?"
+  ],
+  [
+    "Đồ trẻ em",
+    "Nhà nào có sách thiếu nhi đã đọc xong có thể trao đổi hoặc thanh lý. Ghi độ tuổi phù hợp, tình trạng sách và nơi nhận."
+  ],
+  [
+    "Tìm mua",
+    "Góc tìm đồ dùng cho người mới chuyển nhà: ai đang cần bàn, ghế, kệ hay dụng cụ bếp thì để lại nhu cầu cụ thể nhé."
+  ],
+  [
+    "Đồ gia dụng",
+    "Món đồ gia dụng nào bạn mua về thấy hữu ích nhất? Chia sẻ cách dùng thực tế và lưu ý khi chọn mua."
+  ],
+  [
+    "Dịch vụ",
+    "Ai có kinh nghiệm chọn nơi sửa xe máy quanh khu mình? Mời chia sẻ tiêu chí chọn và trải nghiệm đã sử dụng, không cần đăng số điện thoại riêng."
+  ],
+  [
+    "Thanh lý",
+    "Có đồ nào bạn muốn tặng lại thay vì bỏ đi? Ghi tình trạng và khu vực nhận, thống nhất lịch giao riêng với người nhận."
+  ],
+  [
+    "Thực phẩm",
+    "Mua rau quả gần nhà, mọi người quan tâm nguồn gốc, độ tươi hay giá hơn? Người bán có thể giới thiệu hàng thực tế và đơn vị tính rõ ràng."
+  ],
+  [
+    "Thời trang",
+    "Bạn thích mua quần áo tại chỗ để thử hay đặt giao tận nhà? Chia sẻ nhu cầu để người bán địa phương phục vụ phù hợp."
+  ],
+  [
+    "Cộng đồng",
+    "Nếu chỉ có một chuyên mục để theo dõi mỗi ngày, bạn sẽ chọn đồ ăn, thanh lý, tìm mua hay ưu đãi?"
+  ],
+  [
+    "Ăn uống",
+    "Có món ăn nào phù hợp cho bữa trưa nhanh trong ngày làm việc? Mời mọi người chia sẻ món và nơi đã mua, kèm giá nếu còn nhớ."
+  ],
+  [
+    "Săn deal",
+    "Góc so sánh giá: nếu thấy hai nơi bán cùng một sản phẩm, bạn kiểm tra gì ngoài giá? Chia sẻ kinh nghiệm chọn hàng đáng tiền."
+  ],
+  [
+    "Tìm mua",
+    "Ai có nhu cầu mượn, thuê hoặc mua dụng cụ sửa chữa nhỏ quanh nhà? Nêu món cần và hình thức phù hợp để tìm người có thể hỗ trợ."
+  ],
+  [
+    "Tiểu thương",
+    "Các cửa hàng mới mở quanh khu có thể tự giới thiệu ngành hàng, khu vực phục vụ và giờ hoạt động thực tế. Không cần quảng cáo quá lời."
+  ],
+  [
+    "An toàn",
+    "Trước khi chuyển khoản đặt cọc, hãy xác minh người bán và điều kiện giao dịch. Bạn có kinh nghiệm nhận biết tin bán hàng đáng ngờ không?"
+  ],
+  [
+    "Thanh lý",
+    "Đồ nội thất thanh lý nên đo kích thước trước khi đăng để người mua dễ tính chỗ đặt. Ai có món cần nhượng lại, mời ghi thêm tình trạng sử dụng."
+  ],
+  [
+    "Cộng đồng",
+    "Mọi người muốn admin tổng hợp nội dung gì mỗi tuần? Các nhu cầu tìm mua chưa được đáp ứng hay các bài thanh lý còn hàng?"
+  ],
+  [
+    "Ăn uống",
+    "Cuối ngày, bạn thường tự nấu hay mua đồ ăn gần nhà? Nếu có món ngon đã thử, giới thiệu thật ngắn gọn để hàng xóm tham khảo."
+  ],
+  [
+    "Dịch vụ",
+    "Có dịch vụ địa phương nào bạn thấy khó tìm thông tin giá? Nêu loại dịch vụ để người cung cấp có thể trả lời minh bạch."
+  ],
+  [
+    "Tìm mua",
+    "Tuần này ai cần mua đồ thể thao, đồ tập tại nhà hoặc phụ kiện? Ghi nhu cầu và mức giá dự kiến, ưu tiên trao đổi đúng chủ đề."
+  ],
+  [
+    "Săn deal",
+    "Một ưu đãi hữu ích cần có giá rõ, thời hạn và điều kiện áp dụng. Mời các cửa hàng chia sẻ nếu đang có chương trình thực tế."
+  ],
+  [
+    "Góp ý",
+    "Sau một tháng, bạn muốn chợ giữ lại chuyên mục nào và giảm loại bài nào? Góp ý cụ thể để admin điều chỉnh chất lượng nội dung."
+  ]
+]
 CAMPAIGNS=[('Mời khách quen tại địa phương',20),('Hợp tác tiểu thương tự nguyện',20),('Chia sẻ bài hữu ích trên trang cá nhân / Threads',20),('Thành viên tự giới thiệu bạn bè',20),('Chia sẻ ở cộng đồng cho phép',20)]
 STATUSES=('Nháp','Đã duyệt','Đã đăng')
 def init_ops(c):
@@ -58,12 +181,43 @@ def groupid(c,d):
 
 def get_ops(c):return {t:[dict(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY '+('day,hour,id' if t=='content' else 'day,id' if t=='growth' else 'id'))] for t in ('own_groups','content','growth','campaigns')}
 
+def body_key(body):
+    return re.sub(r'[^\w]+','',str(body).casefold())
+
+def make_month_plan(c,gid,start,daily):
+    row=c.execute('SELECT url FROM own_groups WHERE id=?',(gid,)).fetchone()
+    if row[0].rstrip('/')!=GROUP_URL.rstrip('/'):
+        raise ValueError('Bộ nội dung 30 ngày hiện được viết riêng cho Chợ Định Công.')
+    existing=c.execute('SELECT day,hour,body FROM content WHERE group_id=?',(gid,)).fetchall()
+    slots={(r[0],r[1]) for r in existing}
+    bodies={body_key(r[2]) for r in existing}
+    added=duplicates=occupied=0
+    for i in range(30):
+        when=(start+timedelta(days=i)).isoformat()
+        options=[('19:30',TEMPLATES[i])]
+        if daily==2:options.insert(0,('08:00',MORNING_TEMPLATES[i]))
+        for hour,(topic,body) in options:
+            key=body_key(body)
+            if key in bodies:
+                duplicates+=1;continue
+            if (when,hour) in slots:
+                occupied+=1;continue
+            c.execute('INSERT INTO content(group_id,day,hour,topic,body,source) VALUES(?,?,?,?,?,?)',(gid,when,hour,topic,body,'Kế hoạch V2.2'))
+            bodies.add(key);slots.add((when,hour));added+=1
+    return {'added':added,'duplicates':duplicates,'occupied':occupied,'planned':30*daily}
+
 def post_ops(c,path,d,ollama):
     if path=='/api/ops/group':
         u=urlparse(d['url']); name=str(d['name']).strip()
         if not name or u.scheme!='https' or u.hostname not in ('facebook.com','www.facebook.com','m.facebook.com') or not re.fullmatch(r'/groups/[A-Za-z0-9._-]+/?',u.path):raise ValueError('Cần tên và link group cụ thể')
         c.execute('INSERT INTO own_groups(name,url) VALUES(?,?)',(name,'https://www.facebook.com'+u.path.rstrip('/')+'/'));return {'ok':True}
     gid=groupid(c,d)
+    if path=='/api/ops/plan':
+        daily=integer(d.get('daily',2),2)
+        if daily not in (1,2):raise ValueError('Chọn 1 hoặc 2 bài mỗi ngày')
+        # Acquire write lock before reading slots, avoiding duplicate concurrent plans.
+        c.execute('BEGIN IMMEDIATE')
+        return make_month_plan(c,gid,date.fromisoformat(d['day']),daily)
     if path=='/api/ops/seed':
         start=date.fromisoformat(d['day']); n=integer(d.get('count',30),30); added=0
         for i,(topic,body) in enumerate(TEMPLATES[:n]):
