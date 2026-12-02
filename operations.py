@@ -283,6 +283,10 @@ PARTNER_SEED=[
 ]
 PARTNER_STATES=('Chưa xác minh','Đã xác minh','Đã liên hệ','Đồng ý hợp tác','Từ chối / không liên hệ')
 
+PAGE_STATES=('Chưa kiểm tra quyền','Đang hoạt động','Tạm dừng')
+PAGE_TASK_TYPES=('Chuẩn bị bài trên Trang sở hữu','Cập nhật thông tin dịch vụ','Kiểm tra inbox Trang','Tổng hợp báo cáo Trang')
+PAGE_TASK_STATES=('Chưa làm','Đang làm','Hoàn thành','Hủy')
+
 def init_ops(c):
     c.executescript('''CREATE TABLE IF NOT EXISTS own_groups(id INTEGER PRIMARY KEY,name TEXT NOT NULL,url TEXT UNIQUE NOT NULL);
     CREATE TABLE IF NOT EXISTS content(id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL, day TEXT NOT NULL, hour TEXT NOT NULL, topic TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Nháp',source TEXT NOT NULL DEFAULT 'Mẫu');
@@ -299,6 +303,17 @@ def init_ops(c):
     c.executemany('INSERT OR IGNORE INTO partners(group_id,name,category,address,source_url,source_date) VALUES(?,?,?,?,?,?)',
                   [(gid,n,k,a,u,'2026-12-02') for n,k,a,u in PARTNER_SEED])
     c.executemany('INSERT OR IGNORE INTO campaigns(group_id,name,target) VALUES(?,?,?)',[(gid,n,t) for n,t in CAMPAIGNS])
+    c.executescript("""CREATE TABLE IF NOT EXISTS business_pages(
+        id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL, page_id TEXT NOT NULL,
+        name TEXT NOT NULL, brand TEXT NOT NULL, manager TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'Chưa kiểm tra quyền',
+        UNIQUE(group_id,page_id));
+    CREATE TABLE IF NOT EXISTS page_tasks(
+        id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL, page_ref INTEGER NOT NULL,
+        day TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'Chưa làm',
+        FOREIGN KEY(page_ref) REFERENCES business_pages(id));
+    CREATE INDEX IF NOT EXISTS page_tasks_group_day ON page_tasks(group_id,day);""")
 
 def day(v):return date.fromisoformat(str(v)).isoformat()
 def integer(v,limit=100000000):
@@ -311,7 +326,7 @@ def groupid(c,d):
     if not c.execute('SELECT 1 FROM own_groups WHERE id=?',(gid,)).fetchone():raise ValueError('Không tìm thấy nhóm')
     return gid
 
-def get_ops(c):return {t:[dict(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY '+('day,hour,id' if t=='content' else 'day,id' if t=='growth' else 'id'))] for t in ('own_groups','content','growth','campaigns','partners')}
+def get_ops(c):return {t:[dict(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY '+('day,hour,id' if t=='content' else 'day,id' if t=='growth' else 'id'))] for t in ('own_groups','content','growth','campaigns','partners','business_pages','page_tasks')}
 
 def body_key(body):
     return re.sub(r'[^\w]+','',str(body).casefold())
@@ -344,6 +359,43 @@ def post_ops(c,path,d,ollama):
         if not name or u.scheme!='https' or u.hostname not in ('facebook.com','www.facebook.com','m.facebook.com') or not re.fullmatch(r'/groups/[A-Za-z0-9._-]+/?',u.path):raise ValueError('Cần tên và link group cụ thể')
         c.execute('INSERT INTO own_groups(name,url) VALUES(?,?)',(name,'https://www.facebook.com'+u.path.rstrip('/')+'/'));return {'ok':True}
     gid=groupid(c,d)
+    if path=='/api/ops/business-page':
+        # Business Page metadata only. No credentials, cookies, user profiles or sessions.
+        name=str(d.get('name','')).strip()[:200]
+        brand=str(d.get('brand','')).strip()[:100]
+        manager=str(d.get('manager','')).strip()[:100]
+        state=str(d.get('status','Chưa kiểm tra quyền'))
+        page_id=str(d.get('page_id','')).strip()
+        if d.get('authorized') is not True:
+            raise ValueError('Chỉ lưu Fanpage doanh nghiệp được phép quản lý.')
+        if not name or not brand or state not in PAGE_STATES or not re.fullmatch(r'[0-9]{5,25}',page_id):
+            raise ValueError('Cần tên Trang, thương hiệu, Page ID dạng số và trạng thái hợp lệ.')
+        if d.get('id'):
+            changed=c.execute('UPDATE business_pages SET page_id=?,name=?,brand=?,manager=?,status=? WHERE id=? AND group_id=?',
+                (page_id,name,brand,manager,state,integer(d['id']),gid)).rowcount
+            if not changed:raise ValueError('Không tìm thấy Trang')
+        else:
+            c.execute('INSERT INTO business_pages(group_id,page_id,name,brand,manager,status) VALUES(?,?,?,?,?,?)',
+                (gid,page_id,name,brand,manager,state))
+        return {'ok':True}
+    if path=='/api/ops/page-task':
+        ref=integer(d['page_ref'])
+        page=c.execute('SELECT status FROM business_pages WHERE id=? AND group_id=?',(ref,gid)).fetchone()
+        if not page:raise ValueError('Không tìm thấy Trang trong dự án')
+        kind=str(d.get('kind','')); title=str(d.get('title','')).strip()[:300]
+        state=str(d.get('status','Chưa làm')); when=day(d['day'])
+        if not title or kind not in PAGE_TASK_TYPES or state not in PAGE_TASK_STATES:
+            raise ValueError('Cần nội dung, loại việc và trạng thái hợp lệ')
+        if page[0]!='Đang hoạt động' and state in ('Chưa làm','Đang làm'):
+            raise ValueError('Kiểm tra quyền quản lý và trạng thái Trang trước khi lập việc')
+        if d.get('id'):
+            changed=c.execute('UPDATE page_tasks SET day=?,kind=?,title=?,status=? WHERE id=? AND group_id=? AND page_ref=?',
+                (when,kind,title,state,integer(d['id']),gid,ref)).rowcount
+            if not changed:raise ValueError('Không tìm thấy công việc')
+        else:
+            c.execute('INSERT INTO page_tasks(group_id,page_ref,day,kind,title,status) VALUES(?,?,?,?,?,?)',
+                (gid,ref,when,kind,title,state))
+        return {'ok':True}
     if path=='/api/ops/partner':
         if d.get('id'):
             state=str(d.get('status',''))
